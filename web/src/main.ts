@@ -1,23 +1,28 @@
-import "./styles/dashboard.css";
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-const app = document.getElementById("dashboard");
+    <meta name="theme-color" content="#172B4D">
 
-if (!app) {
-    throw new Error("Dashboard container not found");
-}
+    <title>QuickOffice - Professional Office Suite</title>
 
-app.innerHTML = `
-    <main class="office-app">
-        <header class="app-header">
-            <h1>QuickOffice</h1>
-            <p>Professional Office Suite</p>
-        </header>
+    <meta
+        name="description"
+        content="Professional Office Suite for Android Tablet"
+    />
 
-        <section class="dashboard-content">
-            <h2>Welcome to QuickOffice</h2>
-            <p>Your professional workspace starts here.</p>
-        </section>
-    </main>
-`;
+    <link rel="stylesheet" href="/src/styles/dashboard.css">
+</head>
 
-console.log("QuickOffice Dashboard Initialized");
+<body>
+
+    <div id="app">
+        <div id="dashboard"></div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+
+</body>
+</html>
