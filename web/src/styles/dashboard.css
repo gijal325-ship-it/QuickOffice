@@ -1,0 +1,387 @@
+:root {
+    --primary: #185ABD;
+    --bg: #F5F7FB;
+    --white: #FFFFFF;
+    --text: #202938;
+    --muted: #778196;
+    --border: #E5E9F0;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+}
+
+button, input {
+    font: inherit;
+}
+
+.office-app {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 250px;
+    min-width: 250px;
+    background: white;
+    border-right: 1px solid var(--border);
+    padding: 25px 16px;
+    display: flex;
+    flex-direction: column;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 21px;
+    font-weight: 750;
+    color: var(--primary);
+    padding: 0 12px 35px;
+}
+
+.brand-icon {
+    font-size: 29px;
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 12px 14px;
+    border-radius: 8px;
+    text-decoration: none;
+    color: #596477;
+    font-size: 14px;
+    font-weight: 500;
+    transition: 0.2s;
+}
+
+.nav-item:hover {
+    background: #F1F5FC;
+    color: var(--primary);
+}
+
+.nav-item.active {
+    background: #EAF1FC;
+    color: var(--primary);
+    font-weight: 700;
+}
+
+.nav-item > span {
+    font-size: 19px;
+}
+
+.nav-divider {
+    border-top: 1px solid var(--border);
+    margin: 17px 0;
+}
+
+.nav-heading {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    color: #9AA3B2;
+    padding: 0 14px 10px;
+}
+
+.word-icon { color: #2873D4; }
+.excel-icon { color: #16864A; }
+.power-icon { color: #C85A24; }
+.pdf-icon { color: #D74444; }
+
+.sidebar-bottom {
+    margin-top: auto;
+}
+
+/* MAIN AREA */
+
+.main-area {
+    flex: 1;
+    min-width: 0;
+}
+
+/* TOPBAR */
+
+.topbar {
+    height: 75px;
+    background: white;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 35px;
+}
+
+.search-box {
+    width: 360px;
+    max-width: 65%;
+    height: 40px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 13px;
+}
+
+.search-box span {
+    font-size: 22px;
+    color: var(--muted);
+}
+
+.search-box input {
+    border: none;
+    outline: none;
+    background: transparent;
+    width: 100%;
+    font-size: 13px;
+}
+
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.notification {
+    font-size: 22px;
+}
+
+.avatar {
+    width: 38px;
+    height: 38px;
+    background: var(--primary);
+    color: white;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    font-weight: bold;
+}
+
+/* CONTENT */
+
+.dashboard-content {
+    max-width: 1500px;
+    margin: auto;
+    padding: 38px;
+}
+
+.welcome-section {
+    background: linear-gradient(115deg, #174B9C, #2878D5);
+    color: white;
+    border-radius: 14px;
+    padding: 38px;
+    margin-bottom: 38px;
+}
+
+.eyebrow {
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+    opacity: 0.8;
+}
+
+.welcome-section h1 {
+    font-size: clamp(24px, 3vw, 34px);
+    margin-bottom: 12px;
+}
+
+.welcome-section p {
+    font-size: 14px;
+    opacity: 0.85;
+}
+
+/* SECTION */
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    gap: 12px;
+}
+
+.section-heading h2 {
+    font-size: 20px;
+}
+
+.section-heading span,
+.section-heading a {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.section-heading a {
+    text-decoration: none;
+}
+
+/* APP CARDS */
+
+.app-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 17px;
+}
+
+.app-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 23px 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    gap: 9px;
+    min-height: 155px;
+    transition: 0.2s;
+}
+
+.app-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px #182b4912;
+    border-color: #B9CBE9;
+}
+
+.app-logo {
+    width: 43px;
+    height: 43px;
+    display: grid;
+    place-items: center;
+    color: white;
+    border-radius: 9px;
+    font-size: 20px;
+    font-weight: 800;
+    margin-bottom: 5px;
+}
+
+.word-card .app-logo { background: #2873D4; }
+.excel-card .app-logo { background: #16864A; }
+.power-card .app-logo { background: #D45B32; }
+.pdf-card .app-logo { background: #D74444; }
+
+.app-card strong {
+    font-size: 15px;
+}
+
+.app-card small {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+/* RECENT DOCUMENTS */
+
+.recent-section {
+    margin-top: 43px;
+}
+
+.empty-state {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    min-height: 190px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    gap: 10px;
+}
+
+.empty-icon {
+    font-size: 36px;
+    color: #9BA8BA;
+}
+
+.empty-state h3 {
+    font-size: 15px;
+}
+
+.empty-state p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* TABLET */
+
+@media (max-width: 1000px) {
+    .sidebar {
+        width: 210px;
+        min-width: 210px;
+    }
+
+    .dashboard-content {
+        padding: 25px;
+    }
+
+    .app-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .sidebar {
+        width: 65px;
+        min-width: 65px;
+        padding: 20px 8px;
+    }
+
+    .brand {
+        justify-content: center;
+        padding: 0 0 30px;
+    }
+
+    .brand > span:last-child,
+    .nav-item:not(:has(span:first-child)),
+    .nav-heading {
+        display: none;
+    }
+
+    .nav-item {
+        justify-content: center;
+        padding: 12px 5px;
+        font-size: 0;
+    }
+
+    .nav-item > span {
+        font-size: 20px;
+    }
+
+    .topbar {
+        padding: 0 15px;
+    }
+
+    .dashboard-content {
+        padding: 18px 12px;
+    }
+
+    .welcome-section {
+        padding: 25px 20px;
+    }
+
+    .app-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .app-card {
+        padding: 15px 12px;
+    }
+}
