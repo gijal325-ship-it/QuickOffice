@@ -137,3 +137,83 @@ app.innerHTML = `
 `;
 
 console.log("QuickOffice Dashboard Loaded");
+// =====================================
+// QUICKOFFICE - DASHBOARD INTERACTIONS
+// =====================================
+
+// NOTIFICATION SYSTEM
+
+function showNotification(message: string) {
+    let notification = document.getElementById("app-notification");
+
+    if (!notification) {
+        notification = document.createElement("div");
+        notification.id = "app-notification";
+        notification.className = "app-notification";
+        document.body.appendChild(notification);
+    }
+
+    notification.textContent = message;
+    notification.classList.add("show");
+
+    window.setTimeout(() => {
+        notification?.classList.remove("show");
+    }, 2500);
+}
+
+// SIDEBAR NAVIGATION
+
+const navigationItems =
+    document.querySelectorAll<HTMLAnchorElement>(".nav-item");
+
+navigationItems.forEach((item) => {
+    item.addEventListener("click", (event) => {
+        event.preventDefault();
+
+        navigationItems.forEach((nav) => {
+            nav.classList.remove("active");
+        });
+
+        item.classList.add("active");
+
+        const menuName = item.textContent?.trim() || "Menu";
+
+        showNotification(menuName + " selected");
+    });
+});
+
+// OFFICE APPLICATION BUTTONS
+
+const applicationCards =
+    document.querySelectorAll<HTMLButtonElement>(".app-card");
+
+applicationCards.forEach((card) => {
+    card.addEventListener("click", () => {
+        const application =
+            card.querySelector("strong")?.textContent || "Application";
+
+        showNotification(
+            application + " module will be available soon"
+        );
+    });
+});
+
+// SEARCH APPLICATIONS
+
+const searchInput =
+    document.querySelector<HTMLInputElement>(
+        ".search-box input"
+    );
+
+searchInput?.addEventListener("input", () => {
+    const keyword = searchInput.value.toLowerCase();
+
+    applicationCards.forEach((card) => {
+        const name =
+            card.querySelector("strong")?.textContent?.toLowerCase() || "";
+
+        card.style.display = name.includes(keyword) ? "flex" : "none";
+    });
+});
+
+console.log("QuickOffice Interactions Initialized");
