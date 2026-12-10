@@ -1,0 +1,100 @@
+/* =================================
+   QUICKOFFICE - DASHBOARD DESIGN
+   ================================= */
+
+:root {
+    --primary: #185ABD;
+    --primary-dark: #124A9C;
+    --background: #F4F6FA;
+    --surface: #FFFFFF;
+    --text: #202124;
+    --muted: #6B7280;
+    --border: #E3E7EF;
+    --radius: 12px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
+}
+
+.office-app {
+    min-height: 100vh;
+    width: 100%;
+}
+
+/* HEADER */
+
+.app-header {
+    height: 72px;
+    padding: 0 32px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.app-header h1 {
+    color: var(--primary);
+    font-size: 25px;
+    font-weight: 700;
+}
+
+.app-header p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* DASHBOARD CONTENT */
+
+.dashboard-content {
+    max-width: 1400px;
+    margin: auto;
+    padding: 40px 32px;
+}
+
+.dashboard-content h2 {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.dashboard-content p {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+/* TABLET RESPONSIVE */
+
+@media (max-width: 768px) {
+    .app-header {
+        padding: 0 18px;
+        height: 64px;
+    }
+
+    .app-header h1 {
+        font-size: 21px;
+    }
+
+    .dashboard-content {
+        padding: 28px 18px;
+    }
+
+    .dashboard-content h2 {
+        font-size: 25px;
+    }
+}
